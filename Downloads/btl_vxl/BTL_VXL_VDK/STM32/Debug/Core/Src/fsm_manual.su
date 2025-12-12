@@ -1,0 +1,2 @@
+fsm_manual.c:4:6:manual_init	4	static
+fsm_manual.c:15:6:fsm_manual_run	8	static

@@ -1,0 +1,5 @@
+fsm_tunning.c:4:6:blink_tunning_light	8	static
+fsm_tunning.c:34:6:fsm_tunning_red	8	static
+fsm_tunning.c:72:6:fsm_tunning_yellow	8	static
+fsm_tunning.c:110:6:fsm_tunning_green	8	static
+fsm_tunning.c:150:6:fsm_tunning_run	8	static
