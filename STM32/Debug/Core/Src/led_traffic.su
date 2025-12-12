@@ -1,0 +1,3 @@
+led_traffic.c:9:6:TrafficLight_Init	24	static
+led_traffic.c:20:6:TrafficLight_TurnOn	32	static
+led_traffic.c:38:6:TrafficLight_Blink	32	static
