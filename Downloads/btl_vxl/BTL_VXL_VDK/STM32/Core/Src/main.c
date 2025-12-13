@@ -27,7 +27,6 @@
 #include "lcd_i2c.h"
 #include "global.h"
 #include "fsm_automatic.h"
-#include "fsm_tunning.h"
 #include "led_traffic.h"
 #include "scheduler.h"
 /* USER CODE END Includes */
@@ -121,8 +120,6 @@ int main(void)
 
       // 2. Các máy trạng thái FSM: Chạy mỗi 10ms để kiểm tra cờ timer và nút bấm
       SCH_Add_Task(fsm_automatic_run, 0, 1);
-      SCH_Add_Task(fsm_tunning_run, 0, 1);
-
       /* USER CODE END 2 */
 
   /* USER CODE END 2 */
