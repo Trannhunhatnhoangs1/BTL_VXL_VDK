@@ -26,6 +26,9 @@
 #include "button.h"
 #include "lcd_i2c.h"
 #include "global.h"
+#include "fsm_automatic.h"
+#include "fsm_tunning.h"
+#include"fsm_manual.h"
 #include "led_traffic.h"
 #include "scheduler.h"
 /* USER CODE END Includes */
@@ -107,10 +110,17 @@ int main(void)
 
     TrafficLight_Init(&RGB_tl2, MODULED_2A_Pin, MODULED_2B_Pin,
                           MODULED_2A_GPIO_Port, MODULED_2B_GPIO_Port);
-  
-     SCH_Init();
-     SCH_Add_Task(timer_run, 0, 1);
-     SCH_Add_Task(getKeyInput, 0, 1);
+    init_automatic_mode();
+
+
+
+	  SCH_Init();
+	  SCH_Add_Task(timer_run, 0, 1);
+	  SCH_Add_Task(getKeyInput, 0, 1);
+	  SCH_Add_Task(fsm_automatic_run, 0, 1);
+	  SCH_Add_Task(fsm_tunning_run, 0, 1);
+	  SCH_Add_Task(fsm_manual_run, 0, 1);
+
       /* USER CODE END 2 */
 
   /* USER CODE END 2 */
@@ -288,9 +298,11 @@ static void MX_GPIO_Init(void)
 /* USER CODE BEGIN 4 */
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
-if (htim->Instance == TIM2) {
-	 SCH_Update();
-    }
+
+	if (htim->Instance == TIM2) {
+	        SCH_Update();
+
+	}
 }
 /* USER CODE END 4 */
 
