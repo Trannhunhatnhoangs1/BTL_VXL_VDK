@@ -28,6 +28,7 @@
 #include "global.h"
 #include "led_traffic.h"
 #include "scheduler.h"
+#include "fsm_manual.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -111,6 +112,8 @@ int main(void)
      SCH_Init();
      SCH_Add_Task(timer_run, 0, 1);
      SCH_Add_Task(getKeyInput, 0, 1);
+     SCH_Add_Task(fsm_manual_run, 0, 1);
+
       /* USER CODE END 2 */
 
   /* USER CODE END 2 */
